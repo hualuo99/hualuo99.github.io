@@ -1,15 +1,20 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8"> <!-- 明确字符编码，避免解析乱码 -->
-    <meta http-equiv="X-UA-Compatible" content="IE=edge"> <!-- 兼容旧浏览器 -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- 适配移动端 -->
-    <meta http-equiv="refresh" content="0;url=https://117.72.221.24:3000/api/tiktok/callback" />
-    <title>TikTok 授权处理</title> <!-- 补充标题，符合标准 HTML 结构 -->
+  <meta charset="UTF-8">
+  <!-- 关键：通过 window.location.search 携带所有参数（包括code） -->
+  <script>
+    // 自动拼接原URL中的参数（如?code=xxxx）到目标地址
+    const targetUrl = "https://117.72.221.24:3000/api/tiktok/callback" + window.location.search;
+    window.location.href = targetUrl;
+  </script>
 </head>
 <body>
-    正在处理 TikTok 授权，请稍候...
-    <!-- 增加手动跳转链接，防止自动刷新失效 -->
-    <p>若未自动跳转，请点击 <a href="https://117.72.221.24:3000/api/tiktok/callback">这里</a> 继续。</p>
+  正在处理TikTok授权，请稍候...<br>
+  若未自动跳转，请点击 <a id="link">这里</a>
+  <script>
+    // 手动跳转链接也携带参数
+    document.getElementById("link").href = targetUrl;
+  </script>
 </body>
 </html>
